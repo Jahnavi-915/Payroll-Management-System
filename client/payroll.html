@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>Payroll</title>
+
+<style>
+    body {
+        margin: 0;
+        padding: 0;
+        background: #0d0d0d;
+        font-family: "Segoe UI", sans-serif;
+        color: white;
+    }
+
+    .backBtn {
+        background: linear-gradient(90deg, #00aaff, #0077ff);
+        padding: 12px 28px;
+        color: white;
+        border-radius: 10px;
+        text-decoration: none;
+        font-weight: bold;
+        margin: 20px;
+        display: inline-block;
+    }
+
+    h1 {
+        text-align: center;
+        margin-top: -10px;
+        font-size: 35px;
+    }
+
+    .form-card {
+        width: 450px;
+        background: rgba(255, 255, 255, 0.07);
+        padding: 25px;
+        border-radius: 16px;
+        margin: auto;
+        margin-top: 20px;
+        box-shadow: 0 0 25px rgba(0,0,0,0.4);
+    }
+
+    .form-card select,
+    .form-card input {
+        width: 100%;
+        padding: 14px;
+        margin: 10px 0;
+        border-radius: 10px;
+        border: none;
+        background: rgba(255,255,255,0.15);
+        color: white;
+        font-size: 15px;
+    }
+
+    select option {
+        background: #222;
+        color: white;
+    }
+
+    .generateBtn {
+        width: 100%;
+        padding: 14px;
+        background: linear-gradient(90deg, #00aaff, #0077ff);
+        border-radius: 10px;
+        border: none;
+        color: white;
+        font-size: 17px;
+        font-weight: bold;
+        cursor: pointer;
+    }
+
+    table {
+        width: 95%;
+        margin: 40px auto;
+        border-collapse: collapse;
+        color: white;
+    }
+
+    th {
+        background: #1c1c1c;
+        padding: 12px;
+        text-align: left;
+    }
+
+    td {
+        padding: 10px;
+        background: #111;
+        border-bottom: 1px solid #222;
+    }
+
+    .slipBtn {
+        background: #007bff;
+        padding: 6px 12px;
+        color: white;
+        border: none;
+        border-radius: 6px;
+        cursor: pointer;
+    }
+</style>
+
+</head>
+<body>
+
+<a href="dashboard.html" class="backBtn">← Back</a>
+
+<h1>Payroll</h1>
+
+<!-- FORM CARD -->
+<div class="form-card">
+    
+    <label>Select Employee</label>
+    <select id="employee"></select>
+
+    <!-- BASIC SALARY AUTO-FILLED -->
+    <input id="basic" type="number" placeholder="Basic Salary" readonly />
+
+    <!-- BONUS -->
+    <input id="bonus" type="number" placeholder="Bonus" />
+
+    <!-- DEDUCTIONS AUTOFILLED -->
+    <input id="deductions" type="number" placeholder="Deductions (auto)" readonly />
+
+    <input id="month" placeholder="Month (YYYY-MM)" />
+
+    <button class="generateBtn" onclick="generatePayroll()">Generate Payroll</button>
+</div>
+
+<!-- PAYROLL TABLE -->
+<h2 style="text-align:center; margin-top: 40px;">Payroll Records</h2>
+
+<table id="payTable">
+    <thead>
+        <tr>
+            <th>Emp ID</th>
+            <th>Basic</th>
+            <th>Bonus</th>
+            <th>Deductions</th>
+            <th>Net</th>
+            <th>Month</th>
+            <th>Slip</th>
+        </tr>
+    </thead>
+    <tbody></tbody>
+</table>
+
+<script>
+let allEmployees = [];
+let attendanceRecords = [];
+
+// Load employees
+async function loadEmployees() {
+    const res = await fetch("/employees");
+    allEmployees = await res.json();
+
+    const sel = document.getElementById("employee");
+    sel.innerHTML = "";
+
+    allEmployees.forEach(emp => {
+        let opt = document.createElement("option");
+        opt.value = emp.id;
+        opt.textContent = emp.name;
+        sel.appendChild(opt);
+    });
+}
+
+// Load attendance records for deductions
+async function loadAttendance() {
+    const res = await fetch("/attendance");
+    attendanceRecords = await res.json();
+}
+
+// Autofill basic salary when employee selected
+function updateBasicSalary() {
+    let empId = document.getElementById("employee").value;
+    let emp = allEmployees.find(e => e.id == empId);
+    if (emp) {
+        document.getElementById("basic").value = emp.salary;
+    }
+    updateDeductions(); 
+}
+
+// Autofill deductions based on absents
+function updateDeductions() {
+    const empId = document.getElementById("employee").value;
+    const month = document.getElementById("month").value;
+
+    if (!empId || !month) return;
+
+    const monthPrefix = month + "-";
+
+    let absents = attendanceRecords.filter(
+        a => a.emp_id == empId &&
+             a.date.startsWith(monthPrefix) &&
+             a.status === "Absent"
+    ).length;
+
+    let ded = absents * 50;
+
+    document.getElementById("deductions").value = ded;
+}
+
+// Load payroll table + slip button
+async function loadPayroll() {
+    let res = await fetch("/payroll");
+    let data = await res.json();
+
+    let tbody = document.querySelector("#payTable tbody");
+    tbody.innerHTML = "";
+
+    data.forEach(p => {
+        tbody.innerHTML += `
+        <tr>
+            <td>${p.emp_id}</td>
+            <td>${p.basic}</td>
+            <td>${p.bonus}</td>
+            <td>${p.deductions}</td>
+            <td>${p.net}</td>
+            <td>${p.month}</td>
+            <td><button class="slipBtn" onclick="viewSlip(${p.id})">Slip</button></td>
+        </tr>`;
+    });
+}
+
+// Go to slip page
+function viewSlip(id) {
+    window.location.href = "slip.html?id=" + id;
+}
+
+async function generatePayroll() {
+    const obj = {
+        emp_id: document.getElementById("employee").value,
+        basic: document.getElementById("basic").value,
+        bonus: document.getElementById("bonus").value,
+        deductions: document.getElementById("deductions").value,
+        month: document.getElementById("month").value
+    };
+
+    await fetch("/generatePayroll", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(obj)
+    });
+
+    loadPayroll();
+}
+
+document.addEventListener("DOMContentLoaded", async () => {
+    await loadEmployees();
+    await loadAttendance();
+    loadPayroll();
+
+    document.getElementById("employee").addEventListener("change", updateBasicSalary);
+    document.getElementById("month").addEventListener("input", updateDeductions);
+});
+</script>
+
+</body>
+</html>

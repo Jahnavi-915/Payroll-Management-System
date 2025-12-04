@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <title>Attendance</title>
+    <link rel="stylesheet" href="/css/style.css" />
+    <style>
+        body { background:#0f0f0f; color:white; font-family: Arial; margin:0; padding:0; }
+
+        .page {
+            display: flex;
+            flex-direction: row;
+            justify-content: center;
+            gap: 200px;
+            padding-top: 40px;
+        }
+
+        .left-panel {
+            width: 420px;
+        }
+
+        .card {
+            width: 100%;
+            background:#1e1e1e;
+            padding: 25px;
+            border-radius: 8px;
+        }
+
+        select, input {
+            width: 100%; padding: 12px; margin: 10px 0;
+            border-radius: 6px; border:0; background:#2b2b2b; color:white;
+        }
+
+        .btn {
+            width: 100%; padding: 12px; margin-top: 12px;
+            background: linear-gradient(90deg,#00c1ff,#007bff);
+            border-radius: 8px; border: 0; color: white; font-weight: bold;
+        }
+
+        /* RIGHT SIDE CALENDAR BOX */
+        .calendar-box {
+            width: 380px;
+            background:#1e1e1e;
+            padding: 20px;
+            border-radius: 12px;
+            height: fit-content;
+        }
+
+        .calendar-header {
+            text-align:center;
+            margin-bottom:10px;
+        }
+
+        .cal-grid {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 6px;
+            text-align:center;
+        }
+
+        .cal-day {
+            padding: 10px;
+            border-radius: 6px;
+            background:#2b2b2b;
+        }
+
+        .present { background:#005500 !important; }
+        .absent { background:#550000 !important; }
+
+        table { width: 90%; margin:auto; margin-top:40px; border-collapse: collapse; }
+        th, td {
+            padding: 12px;
+            border-bottom: 1px solid #333;
+        }
+    </style>
+</head>
+
+<body>
+    <button onclick="history.back()" class="btn" style="width:120px;margin:20px;">← Back</button>
+
+    <h1 style="text-align:center;">Attendance</h1>
+
+    <!-- TWO COLUMN LAYOUT -->
+    <div class="page">
+
+        <!-- LEFT SIDE FORM -->
+        <div class="left-panel">
+            <div class="card">
+                <select id="empSelect">
+                    <option value="">Select Employee</option>
+                </select>
+
+                <input type="date" id="date" />
+                
+                <select id="status">
+                    <option value="Present">Present</option>
+                    <option value="Absent">Absent</option>
+                </select>
+
+                <button class="btn" onclick="markAttendance()">Mark Attendance</button>
+            </div>
+        </div>
+
+        <!-- RIGHT SIDE CALENDAR -->
+        <div class="calendar-box">
+            <h3 style="text-align:center;">Monthly Attendance</h3>
+
+            <div class="calendar-header">
+                <button onclick="prevMonth()">◀</button>
+                <span id="monthLabel"></span>
+                <button onclick="nextMonth()">▶</button>
+            </div>
+
+            <div class="cal-grid" id="calendarGrid"></div>
+
+            <p style="margin-top:10px;text-align:center;font-size:14px;">
+                <span style="color:#00ff00;">■</span> Present  
+                <span style="color:#ff4444;margin-left:15px;">■</span> Absent
+            </p>
+        </div>
+
+    </div>
+
+    <h2 style="text-align:center; margin-top:40px;">Attendance Records</h2>
+
+    <table>
+        <thead>
+            <tr><th>ID</th><th>Date</th><th>Status</th></tr>
+        </thead>
+        <tbody id="tableBody"></tbody>
+    </table>
+    
+    <script src="/script/attendance.js"></script>
+</body>
+</html>

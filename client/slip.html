@@ -1,0 +1,92 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Salary Slip - ABC Technologies</title>
+
+<style>
+    body {
+        margin: 0;
+        background: #0d0d0d;
+        font-family: "Segoe UI", sans-serif;
+        color: white;
+    }
+
+    .backBtn {
+        background: linear-gradient(90deg, #00aaff, #0077ff);
+        padding: 12px 28px;
+        color: white;
+        border-radius: 10px;
+        text-decoration: none;
+        font-weight: bold;
+        margin: 20px;
+        display: inline-block;
+    }
+
+    h1 {
+        text-align: center;
+        margin-top: 10px;
+        font-size: 34px;
+        color: white;
+    }
+
+    #slipBox {
+        width: 600px;
+        margin: 20px auto;
+        padding: 25px;
+        background: rgba(255,255,255,0.08);
+        border-radius: 16px;
+        box-shadow: 0 0 20px rgba(0,0,0,0.5);
+        font-size: 16px;
+        color: #ffffff;
+    }
+
+    .sectionTitle {
+        font-size: 20px;
+        margin-top: 15px;
+        margin-bottom: 10px;
+        color: #00aaff;
+        text-decoration: underline;
+    }
+
+    .infoRow {
+        margin-bottom: 6px;
+        font-size: 16px;
+    }
+
+    .btnRow {
+        text-align: center;
+        margin-top: 20px;
+    }
+
+    .btnRow button {
+        padding: 12px 25px;
+        font-size: 16px;
+        font-weight: bold;
+        border-radius: 8px;
+        border: none;
+        cursor: pointer;
+        margin: 10px;
+        background: linear-gradient(90deg, #00aaff, #0077ff);
+        color: white;
+    }
+</style>
+
+</head>
+<body>
+
+<a href="dashboard.html" class="backBtn">← Back</a>
+
+<h1>Salary Slip</h1>
+
+<div id="slipBox">Loading slip...</div>
+
+<div class="btnRow">
+    <button id="pdfBtn">Download PDF</button>
+    <button id="printBtn">Print Slip</button>
+</div>
+
+<script src="\script\slip.js"></script>
+
+</body>
+</html>

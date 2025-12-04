@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Employee Management</title>
+
+    <style>
+        body {
+            background: #0d0d0d;
+            color: white;
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            text-align: center;
+        }
+
+        .back-btn {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            background: #0d6efd;
+            padding: 10px 22px;
+            border-radius: 8px;
+            color: white;
+            text-decoration: none;
+            font-size: 16px;
+            font-weight: bold;
+            z-index: 10;
+        }
+
+        h1 {
+            margin-top: 90px;
+            font-size: 32px;
+        }
+
+        .form-container {
+            width: 380px;
+            margin: 20px auto;
+            background: #1b1b1b;
+            padding: 25px;
+            border-radius: 12px;
+        }
+
+        .form-container h2 {
+            margin-bottom: 15px;
+        }
+
+        .form-container input {
+            width: 100%;
+            padding: 12px;
+            margin: 8px 0;
+            background: #2a2a2a;
+            border: none;
+            border-radius: 8px;
+            color: white;
+        }
+
+        .btn-add {
+            width: 100%;
+            padding: 12px;
+            margin-top: 12px;
+            background: linear-gradient(to right, #00aaff, #0066ff);
+            border: none;
+            border-radius: 8px;
+            color: white;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        .table-container {
+            width: 90%;
+            margin: 30px auto;
+        }
+
+        /* ⭐ SEARCH BAR ADDED */
+        #searchBox {
+            width: 40%;
+            padding: 12px;
+            margin-bottom: 20px;
+            border-radius: 10px;
+            background: #2a2a2a;
+            border: none;
+            color: white;
+            font-size: 16px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: #1b1b1b;
+            border-radius: 12px;
+            overflow: hidden;
+        }
+
+        th, td {
+            padding: 14px;
+            border-bottom: 1px solid #333;
+        }
+
+        th {
+            background: #111;
+        }
+
+        .delete-btn {
+            background: #ff4d4d;
+            padding: 8px 14px;
+            border: none;
+            border-radius: 6px;
+            color: white;
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+
+<a href="dashboard.html" class="back-btn">← Back</a>
+
+<h1>Employee Management</h1>
+
+<div class="form-container">
+    <h2>Add Employee</h2>
+
+    <input id="name" placeholder="Employee Name">
+    <input id="role" placeholder="Role">
+    <input id="dept" placeholder="Department">
+    <input id="salary" placeholder="Salary" type="number">
+
+    <button class="btn-add" onclick="addEmployee()">Add Employee</button>
+</div>
+
+<div class="table-container">
+    <h2>Employee List</h2>
+
+    <!-- ⭐ SEARCH BAR ADDED -->
+    <input id="searchBox" placeholder="Search by Name, Role, Dept..." onkeyup="filterEmployees()">
+
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Role</th>
+                <th>Dept</th>
+                <th>Salary</th>
+                <th>Delete</th>
+            </tr>
+        </thead>
+        <tbody id="empTable"></tbody>
+    </table>
+</div>
+
+<script src="/script/employees.js"></script>
+
+<!-- ⭐ FILTER FUNCTION WITHOUT TOUCHING employees.js -->
+<script>
+function filterEmployees() {
+    const filter = document.getElementById("searchBox").value.toLowerCase();
+    const rows = document.querySelectorAll("#empTable tr");
+
+    rows.forEach(row => {
+        const text = row.innerText.toLowerCase();
+        row.style.display = text.includes(filter) ? "" : "none";
+    });
+}
+</script>
+
+</body>
+</html>
